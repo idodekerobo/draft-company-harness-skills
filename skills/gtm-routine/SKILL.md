@@ -9,7 +9,14 @@ Draft is a proactive agent for the whole team: think Instinct or Muse for teams.
 
 This skill configures the workflow shown in the GTM clip: research a small sourced lead list, send useful opportunities to sales, ask engineering about uncertain technical fit and prepare an outreach draft incorporating the answer. Work in the person's existing Claude Code/Codex agent, using Draft MCP tools or the `draft` CLI. Do not call backend HTTP endpoints directly. The user can also configure the same routine in Draft's web or desktop app.
 
-Onboarding can be driven by the user in the web app, a computer-use agent, or the CLI. CLI is the easiest path for agents with shell access. A computer-use agent should proceed through accessible account creation, email and OAuth screens rather than ask the user to perform every step; pause for unavailable inbox access, human-only verification or consent that requires the person. Verify the result through Draft after each handoff.
+Drive onboarding for the person whenever you can. Stay as headless as your tools allow. Guiding them is a complete path when you cannot drive, not a fallback you invent at the end. Use the first matching path, then verify the result in Draft. Never request passwords, OAuth tokens, or provider keys in chat. Pause only for an inbox you cannot open, a human check, or consent that requires the person.
+
+1. Shell, and a browser you can drive. Run `draft onboarding status --json` and follow `message`. Use `start` and `resume` when that sentence says to. Open the continuation URL or the sign-in URL yourself and click through account creation, email, and OAuth.
+2. Shell only. Run the same commands. Give the person only the continuation URL from the first `start`, or the sign-in URL and code from `draft onboarding resume --json`. When they finish that step, run `resume` or `status` again and follow `message`.
+3. No shell, and a browser you can drive. Open https://app.draftai.us/onboarding and click through sign-in, the team, and the selected connection yourself.
+4. No shell and no browser you can drive. Guide the person through https://app.draftai.us/onboarding. Say what the page is for, the single next action, and what they should send back. One step at a time.
+
+Before they are signed in, https://app.draftai.us/onboarding cannot find a setup started in a terminal on another machine. After they are signed in, that URL is the same setup. If `draft --help` has no `onboarding` command, the installed CLI is older: say so and use path 3 or 4. There is no MCP onboarding tool. The CLI is the most headless path when a shell exists. Flags for paths 1 and 2 are in [Set up Draft](../setup-draft/SKILL.md). This order is enough when that skill is not loaded.
 
 ## Use the connected interface
 
@@ -17,7 +24,7 @@ Skill source: https://github.com/idodekerobo/draft-company-harness-skills/tree/m
 
 Reuse working Draft access. In a chat web app, prefer its Draft MCP connector/plugin with endpoint `https://api.draftai.us/mcp`; on the user's computer or VPS, prefer the CLI. Configure only the interface needed. MCP tool names below use logical names; call the exposed tool with that name and its actual schema. Tools differ between connectors: discover availability before writes.
 
-If CLI access is needed, install it with `curl -fsSL https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh | bash`, then run `draft --version` and `draft --help`. Use subcommand help for exact flags. Run `draft auth login --json` and verify `draft auth whoami --json`. With browser/computer access, carry out account creation and the returned OAuth/email flow for the person; pause only for steps requiring their participation, such as an unavailable inbox or consent. On a headless host return the browser link/code and resume verification after completion. Never request secrets in chat.
+If CLI access is needed, install it with `curl -fsSL https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh | bash`, then run `draft --version` and `draft --help`. Use subcommand help for exact flags. Run `draft auth whoami --json` first. A workspace means this person is already signed in; do not run login again. Run `draft auth login --json` only when whoami says they are not signed in, then verify whoami. Then follow the drive-or-guide paths above. Do not hand the person a step you can run or open yourself. Never request secrets in chat.
 
 | Task | CLI | MCP |
 | --- | --- | --- |
@@ -35,6 +42,7 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 - Repository: https://github.com/idodekerobo/draft
 - Product information: https://draftai.us
 - Web app/sign-in: https://app.draftai.us
+- Resume a signed-in setup: https://app.draftai.us/onboarding
 - Optional desktop download: https://draftai.us/download
 - MCP endpoint: https://api.draftai.us/mcp
 - [CLI setup and command reference](https://github.com/idodekerobo/draft/blob/main/docs/cli.md)
@@ -51,7 +59,7 @@ For missing onboarding, reuse [Set up Draft](../setup-draft/SKILL.md), retaining
 
 Use working Draft MCP tools or inspect `draft --help`/`--version`. If CLI is needed and missing, follow official installation instructions using the host's permission flow and verify it. For sign-in use `draft auth login`; present the returned URL/code, let the person complete browser consent and recheck identity. Never request passwords/tokens in chat or extract local agent credentials.
 
-Verify intended deployment/team before writes. Reuse existing membership and connections. For missing account/team/provider/model setup, use supported client operations or returned onboarding links, wait for required human steps and verify completion. Offer desktop as optional, not a prerequisite. For self-hosted or explicitly requested staging setup use supported deployment configuration. Do not silently switch deployments or memberships.
+Verify intended deployment/team before writes. Reuse existing membership and connections. These onboarding commands are paths 1 and 2. With no shell, use path 3 or 4 instead. Run `draft onboarding status --json` before setup and follow its `message` field. That sentence is the instruction. The exit code is not. `already_onboarded` means this account already has a team: stay in this skill and do not call setup-draft again or sign in again. `select_team`, or no setup, is missing onboarding. Follow [Set up Draft](../setup-draft/SKILL.md), which owns the flags, the one-time continuation link, and the conflict codes. For a new team the command is `draft onboarding start --json --outcome gtm-routine` with `--team-name` or `--invite`, then `draft onboarding resume --json`. Before sign-in, open the continuation link from `start`, or the sign-in URL and code from `draft onboarding resume --json`. Once the person is signed in, they can resume the same setup at https://app.draftai.us/onboarding. If `onboarding` is missing from `draft --help`, the installed CLI is older: say so and use path 3 or 4 at https://app.draftai.us/onboarding. There is no MCP onboarding tool. Offer desktop as optional, not a prerequisite. These skills set up hosted Draft and do not walk through self-hosting. Do not silently switch deployments or memberships.
 
 Discover routine options, configured background harness/model access, research tools, context/source reads, notification permissions and run-originated session controls. Local Claude/Codex subscription availability alone does not establish the workspace can run that harness. Complete supported credential onboarding and verify the actual subscription path; never promise an unsupported one. CLI auth and MCP OAuth are separate; use a working CLI if MCP fails and report the limitation.
 

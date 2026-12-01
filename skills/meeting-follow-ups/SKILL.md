@@ -9,7 +9,14 @@ Configure and verify a working meeting-follow-up workflow for this team using Dr
 
 This is a prelaunch skill draft. Discover the installed tool contract before acting; planned features are conditional. Do not execute this file merely because it was opened for review.
 
-Onboarding can be driven by the user in the web app, a computer-use agent, or the CLI. CLI is the easiest path for agents with shell access. A computer-use agent should proceed through accessible account creation, email and OAuth screens rather than ask the user to perform every step; pause for unavailable inbox access, human-only verification or consent that requires the person. Verify the result through Draft after each handoff.
+Drive onboarding for the person whenever you can. Stay as headless as your tools allow. Guiding them is a complete path when you cannot drive, not a fallback you invent at the end. Use the first matching path, then verify the result in Draft. Never request passwords, OAuth tokens, or provider keys in chat. Pause only for an inbox you cannot open, a human check, or consent that requires the person.
+
+1. Shell, and a browser you can drive. Run `draft onboarding status --json` and follow `message`. Use `start` and `resume` when that sentence says to. Open the continuation URL or the sign-in URL yourself and click through account creation, email, and OAuth.
+2. Shell only. Run the same commands. Give the person only the continuation URL from the first `start`, or the sign-in URL and code from `draft onboarding resume --json`. When they finish that step, run `resume` or `status` again and follow `message`.
+3. No shell, and a browser you can drive. Open https://app.draftai.us/onboarding and click through sign-in, the team, and the selected connection yourself.
+4. No shell and no browser you can drive. Guide the person through https://app.draftai.us/onboarding. Say what the page is for, the single next action, and what they should send back. One step at a time.
+
+Before they are signed in, https://app.draftai.us/onboarding cannot find a setup started in a terminal on another machine. After they are signed in, that URL is the same setup. If `draft --help` has no `onboarding` command, the installed CLI is older: say so and use path 3 or 4. There is no MCP onboarding tool. The CLI is the most headless path when a shell exists. Flags for paths 1 and 2 are in [Set up Draft](../setup-draft/SKILL.md). This order is enough when that skill is not loaded.
 
 ## Use the connected interface
 
@@ -17,7 +24,7 @@ Skill source: https://github.com/idodekerobo/draft-company-harness-skills/tree/m
 
 Reuse working Draft access. In a chat web app, prefer its Draft MCP connector/plugin with endpoint `https://api.draftai.us/mcp`; on the user's computer or VPS, prefer the CLI. Configure only the interface needed. MCP tool names below use logical names; call the exposed tool with that name and its actual schema. Tools differ between connectors: discover availability before writes.
 
-If CLI access is needed, install it with `curl -fsSL https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh | bash`, then run `draft --version` and `draft --help`. Use subcommand help for exact flags. Run `draft auth login --json` and verify `draft auth whoami --json`. With browser/computer access, carry out account creation and the returned OAuth/email flow for the person; pause only for steps requiring their participation, such as an unavailable inbox or consent. On a headless host return the browser link/code and resume verification after completion. Never request secrets in chat.
+If CLI access is needed, install it with `curl -fsSL https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh | bash`, then run `draft --version` and `draft --help`. Use subcommand help for exact flags. Run `draft auth whoami --json` first. A workspace means this person is already signed in; do not run login again. Run `draft auth login --json` only when whoami says they are not signed in, then verify whoami. Then follow the drive-or-guide paths above. Do not hand the person a step you can run or open yourself. Never request secrets in chat.
 
 | Task | CLI | MCP |
 | --- | --- | --- |
@@ -26,8 +33,8 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 | Find yourself / a teammate | `draft people find --me --json` / `draft people find "Name" --json` | `people.find` with `me` / `query` per schema |
 | Read the company brain | `draft context list --json`, `draft context read --dimension product --json` | `context.list`, `context.read` |
 | Find ingested meetings | `draft sources list --provider fireflies --json` (or `granola`) | `sources.list` with `provider` |
-| Search connected meeting provider | `draft connections search --help` | `connections.search` with `provider`; inspect `connections.list` for supported fields and routine permissions |
-| Read a meeting from connected provider | `draft connections read --help` | `connections.read` with provider-specific ID fields from `connections.list` |
+| Search connected meeting provider | `draft connections search --provider fireflies` lists recent meetings. Add `--query` and `--content title` or `--content transcript` to search. Granola uses `--content notes` (the default) or `--content transcript` | `connections.search` with `provider` `fireflies` or `granola`. Omit `query` and `content` for recent meetings |
+| Read a meeting from connected provider | `draft connections read --provider fireflies --meeting-id <id> --content notes` (`transcript` for the spoken lines; a Granola transcript also takes `--from-time`) | `connections.read` with `provider`, `meetingId`, and `content` `notes` or `transcript` |
 | Read ingested meeting evidence | `draft sources read <source_item_id> --representation transcript --json` | `sources.read` with `source_item_id`, `representation` |
 | Routine capabilities/configuration | `draft routines options --json`, `draft routines list --json`; `draft routines create --help` | `routines.options`, `routines.list`, `routines.create` |
 | Test / inspect a routine | `draft routines run --help`, `draft routines runs --help` | `routines.run`, `routines.runs` |
@@ -48,6 +55,7 @@ This skill runs in the user's existing agent, without a Draft repository checkou
 
 - Official repository: https://github.com/idodekerobo/draft
 - Hosted web app and sign-in entry: https://app.draftai.us
+- Resume a signed-in setup: https://app.draftai.us/onboarding
 - Optional desktop app download: https://draftai.us/download
 - Hosted MCP endpoint: https://api.draftai.us/mcp
 - CLI installation, authentication and commands: https://github.com/idodekerobo/draft/blob/main/docs/cli.md
@@ -57,7 +65,7 @@ This skill runs in the user's existing agent, without a Draft repository checkou
 
 Read the relevant official reference when setup requires it; for installed arguments prefer current command help or exposed tool schemas. Do not clone the repository just to run this workflow. If documentation is inaccessible, use available help/schema and report any unresolved setup gap.
 
-Perform agent operations through Draft MCP tools or the `draft` CLI. Do not construct direct backend HTTP requests or obtain API credentials. Web and desktop links are user-facing destinations; offer the desktop download if wanted, checking current platform support, without making it a setup requirement. For self-hosted Draft, configure the supported clients using that deployment's documentation.
+Perform agent operations through Draft MCP tools or the `draft` CLI. Do not construct direct backend HTTP requests or obtain API credentials. Web and desktop links are user-facing destinations; offer the desktop download if wanted, checking current platform support, without making it a setup requirement. This skill sets up hosted Draft. It does not walk through self-hosting.
 
 The prompt template ships beside this file at `references/routine-prompt.md`. If only this SKILL.md was supplied, retrieve the template from https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/meeting-follow-ups/references/routine-prompt.md. This prelaunch path must be published before single-file distribution; if it is unavailable, report the missing dependency rather than pretend it was loaded. 
 
@@ -69,13 +77,13 @@ Use available Draft MCP tools or inspect `draft --help` and `draft --version`. U
 
 Check the signed-in identity, deployment/team, connections, routine options, existing routines and the person's own contact record. Read only the relevant company context. An external agent's local subscription does not prove Draft can run background agents with it; check the workspace's configured harness/model access separately.
 
-If a working team exists, do not create another or change membership. If the deployment/team is unclear, resolve it before writes. Default new customer setup to hosted Draft. For a self-hosted deployment use its documented public client configuration. For an internal simulation use explicitly configured staging; never seed demo data into customer setup.
+If a working team exists, do not create another or change membership. If the deployment/team is unclear, resolve it before writes. New customer setup uses hosted Draft. These skills do not walk through self-hosting. For an internal simulation use explicitly configured staging; never seed demo data into customer setup.
 
 If the CLI is missing and needed, follow the [official CLI installation instructions](https://github.com/idodekerobo/draft/blob/main/docs/cli.md). The documented installer is `https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh`. Check platform support, install using the host's normal permission flow and verify the binary. Do not install a desktop app as a prerequisite for headless setup.
 
 If sign-in is needed, `draft auth login --json` provides the person's sign-in URL and confirmation code. Use available computer/browser tools to complete the browser flow; hand back only steps requiring the person’s participation. Recheck identity afterward. Never request passwords, OAuth tokens, subscription credentials or provider API keys in chat.
 
-For a new team, use the available onboarding tool or the returned Draft onboarding link to create/join the intended team. If only the app supports this step, explain the exact step, let the person complete it and resume verification. Do not claim a nonexistent headless onboarding operation.
+These commands are paths 1 and 2. With no shell, use path 3 or 4 instead. Before any setup command, run `draft onboarding status --json` and follow its `message` field. That sentence is the instruction. The exit code is not. `already_onboarded` means this account already has a team: stay in this skill and do not call setup-draft again or sign in again. `select_team`, or no setup, is missing onboarding. Follow [Set up Draft](../setup-draft/SKILL.md), which owns the flags, the one-time continuation link, and the conflict codes. For a new team the command is `draft onboarding start --json --outcome meeting-follow-ups` with `--team-name` or `--invite`, then `draft onboarding resume --json`. Before sign-in, open the continuation link from `start`, or the sign-in URL and code from `draft onboarding resume --json`. Once the person is signed in, they can resume the same setup at https://app.draftai.us/onboarding. If the installed CLI has no `onboarding` command, say so and use path 3 or 4 at https://app.draftai.us/onboarding. There is no MCP onboarding tool.
 
 If the person wants MCP configured, use the agent's current MCP help/configuration instructions and the deployment's `/mcp` endpoint; preserve existing settings. Complete its own OAuth flow and verify a real tool call. CLI authentication does not establish MCP authentication. On a repeated MCP auth handoff, explain the failure and continue through working CLI access when available.
 
@@ -107,7 +115,7 @@ Read [routine-prompt.md](references/routine-prompt.md), fill its configuration p
 
 List existing routines and inspect plausible matches. Reuse an equivalent routine; describe any proposed changes before updating a different one. Do not overwrite a teammate's instructions because a title matches. When creation has an uncertain outcome, re-list before retrying.
 
-Show a short configuration preview: title, meeting trigger, meeting scope, harness/model, recipients/channels, notification limits, and the first test meeting. Create or update the routine paused, with no recurring schedule, using the advertised meeting event and the minimum tools needed to read evidence/context, resolve owners and notify them. If the cold-start test meeting must be fetched directly from Fireflies or Granola, include that provider's `connections.search`/`connections.read` access only when `connections.list` advertises those actions and the routine permission schema supports them. Do not grant shell, repository writes, Gmail access or Slack channel posting for this workflow.
+Show a short configuration preview: title, meeting trigger, meeting scope, harness/model, recipients/channels, notification limits, and the first test meeting. Create or update the routine paused, with no recurring schedule, using the advertised meeting event and the minimum tools needed to read evidence/context, resolve owners and notify them. A person can search and read Fireflies or Granola with `connections.search` and `connections.read`. A routine cannot: those verbs are not a routine permission, even when `connections.list` shows them to a person. Fetch the test meeting as the person, then put the ingested source or the selected meeting into the test prompt. Do not grant shell, repository writes, Gmail access or Slack channel posting for this workflow.
 
 If the contract cannot create paused, create with notification sending disabled and do not enable it until the test setup is ready. Inspect the saved configuration. Source/provider filters must use supported fields where available; any prompt-only scope check must be identified as such, not described as an enforced access restriction.
 
@@ -135,7 +143,7 @@ Success: the intended team has one inspectable routine, one correct tested resul
 
 ## What “test one meeting” means
 
-For cold start, first check `sources.list` for an already ingested meeting. Granola connection currently attempts a best-effort import of the last seven days; inspect sources after connecting because a successful connection does not prove import succeeded or that accessible notes exist. If there is no usable ingested meeting, inspect `connections.list` for the connected provider's advertised `search` and `read` actions. If both are available to the routine contract, search a recent bounded window, show the candidate meeting title/date/provider to the user, and fetch the chosen meeting by its returned provider ID with `connections.read`. Do not silently choose or fetch arbitrary notes. Pass the fetched meeting evidence into a temporary no-send selected-meeting test; a manual routine run does not fetch an arbitrary meeting or replay a provider webhook. If provider retrieval is not advertised or cannot be granted to the routine, report the precise gap and wait for the next ingested meeting. Remove the selected-meeting override before activation. Fireflies' API supports transcript retrieval, but use it through Draft only when its live connection actions advertise the required calls. Do not claim a completed test without inspecting the returned transcript/notes.
+For cold start, first check `sources.list` for an already ingested meeting. Granola connection currently attempts a best-effort import of the last seven days; inspect sources after connecting because a successful connection does not prove import succeeded or that accessible notes exist. If there is no usable ingested meeting, the signed-in person can fetch one live. List recent meetings with `connections.search` and no query (`draft connections search --provider fireflies` or `granola`), show the candidate title, date and provider, and read the chosen meeting with `connections.read` and its `meetingId`. Use `content: "notes"` or `content: "transcript"`. Do not silently choose a meeting. A routine still cannot call either tool, so do not grant them. Pass the fetched meeting, or an ingested source id, into a temporary no-send selected-meeting test. A manual routine run does not fetch an arbitrary meeting or replay a provider webhook. If the person has no connection of their own, connect it and retry; a Granola workspace key is not enough. Remove the selected-meeting override before activation. Do not claim a completed test without inspecting the returned transcript or notes.
 
 Check `people.find` for the caller before the delivery test. Active team members are synchronized to People with a confirmed email identity by the backend member-sync path; verify the actual record rather than ask the agent to fabricate or promote an identity. Missing identity remains a delivery blocker to diagnose.
 

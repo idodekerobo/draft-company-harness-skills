@@ -9,7 +9,14 @@ Draft is a proactive agent for the whole team: think Instinct or Muse for teams.
 
 Keep the person in the agent they already use. Operate Draft through its MCP tools or `draft` CLI, never direct backend requests. People can also use the web and optional desktop app. Draft is open source and extensible, runs on hosted Draft and exports the company brain as readable files. The chosen background workflow uses the workspace's configured model access; an existing local subscription is not itself proof of cloud execution readiness.
 
-Onboarding can be driven by the user in the web app, a computer-use agent, or the CLI. CLI is the easiest path for agents with shell access. A computer-use agent should proceed through accessible account creation, email and OAuth screens rather than ask the user to perform every step; pause for unavailable inbox access, human-only verification or consent that requires the person. Verify the result through Draft after each handoff.
+Drive onboarding for the person whenever you can. Stay as headless as your tools allow. Guiding them is a complete path when you cannot drive, not a fallback you invent at the end. Use the first matching path, then verify the result in Draft. Never request passwords, OAuth tokens, or provider keys in chat. Pause only for an inbox you cannot open, a human check, or consent that requires the person.
+
+1. Shell, and a browser you can drive. Run `draft onboarding status --json` and follow `message`. Use `start` and `resume` when that sentence says to. Open the continuation URL or the sign-in URL yourself and click through account creation, email, and OAuth.
+2. Shell only. Run the same commands. Give the person only the continuation URL from the first `start`, or the sign-in URL and code from `draft onboarding resume --json`. When they finish that step, run `resume` or `status` again and follow `message`.
+3. No shell, and a browser you can drive. Open https://app.draftai.us/onboarding and click through sign-in, the team, and the selected connection yourself.
+4. No shell and no browser you can drive. Guide the person through https://app.draftai.us/onboarding. Say what the page is for, the single next action, and what they should send back. One step at a time.
+
+Before they are signed in, https://app.draftai.us/onboarding cannot find a setup started in a terminal on another machine. After they are signed in, that URL is the same setup. If `draft --help` has no `onboarding` command, the installed CLI is older: say so and use path 3 or 4. There is no MCP onboarding tool. The CLI is the most headless path when a shell exists. Flags for paths 1 and 2 are in section 2.
 
 ## Use the connected interface
 
@@ -17,10 +24,11 @@ Skill source: https://github.com/idodekerobo/draft-company-harness-skills/tree/m
 
 Reuse working Draft access. In a chat web app, prefer its Draft MCP connector/plugin with endpoint `https://api.draftai.us/mcp`; on the user's computer or VPS, prefer the CLI. Configure only the interface needed. MCP tool names below use logical names; call the exposed tool with that name and its actual schema. Tools differ between connectors: discover availability before writes.
 
-If CLI access is needed, install it with `curl -fsSL https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh | bash`, then run `draft --version` and `draft --help`. Use subcommand help for exact flags. Run `draft auth login --json` and verify `draft auth whoami --json`. With browser/computer access, carry out account creation and the returned OAuth/email flow for the person; pause only for steps requiring their participation, such as an unavailable inbox or consent. On a headless host return the browser link/code and resume verification after completion. Never request secrets in chat.
+If CLI access is needed, install it with `curl -fsSL https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh | bash`, then run `draft --version` and `draft --help`. Use subcommand help for exact flags. Run `draft auth whoami --json` first. A workspace means this person is already signed in; do not run login again. Run `draft auth login --json` only when whoami says they are not signed in, then verify whoami. Then follow the drive-or-guide paths above. Do not hand the person a step you can run or open yourself. Never request secrets in chat.
 
 | Task | CLI | MCP |
 | --- | --- | --- |
+| Onboarding | `draft onboarding start|status|resume|cancel --json` | No onboarding tool. After sign-in, resume at https://app.draftai.us/onboarding. Before sign-in, open the continuation link from `start`. |
 | Connections | `draft connections list --json` | `connections.list` |
 | Connect a provider | `draft connections connect --provider <provider> --json` | `connections.connect` with `provider` |
 | Find yourself / a teammate | `draft people find --me --json` / `draft people find "Name" --json` | `people.find` with `me` / `query` per schema |
@@ -34,6 +42,7 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 
 - Repository: https://github.com/idodekerobo/draft
 - Web app and sign-in: https://app.draftai.us
+- Resume a signed-in setup: https://app.draftai.us/onboarding
 - CLI install script: `curl -fsSL https://raw.githubusercontent.com/idodekerobo/draft/main/scripts/install-cli.sh | bash`
 - Optional desktop download: https://draftai.us/download
 - Hosted MCP: https://api.draftai.us/mcp
@@ -52,13 +61,19 @@ Reuse working access and preserve settings. Prefer CLI on the user's computer/VP
 
 Retain any outcome requested by the calling feature skill. Otherwise offer one or more: meeting follow-ups, teammate handoff, or recurring GTM work. Choosing none still completes account/team access; skip workflow-specific connections and activation. Run selected companions separately without recursive setup.
 
-Use `draft auth login --json` and verify `draft auth whoami --json`, or complete the connector's OAuth flow and verify an actual Draft read. CLI and MCP authentication are separate. Use computer/browser tools for accessible steps; return only human-required steps to the person. MCP-only agents may finish account/team setup in the web app before reconnecting MCP. Do not invent pending CLI onboarding commands. Preserve verified progress and give an exact resume step after interruption.
+These skills set up hosted Draft. They do not walk through self-hosting.
+
+This skill owns onboarding. Companion skills point here instead of repeating it.
+
+Paths 1 and 2 use these commands. Paths 3 and 4 do not: open https://app.draftai.us/onboarding and either click through it or tell the person the next action on that page. Check `draft onboarding status --json` before `start` whenever the person may already be signed in. Follow the `message` field in that JSON. It says what is true and the exact next command. Do not infer the next step from the exit code, and do not look through the Draft repository for it. `code` `already_onboarded` and `workspaceId` mean the account already has a team: do not run `start`, do not create or join another team, and do not ask them to sign in again. Continue the selected job. `select_team` means they are signed in and have no team: run `start` with `--team-name` or `--invite`. With no local setup and no signed-in account, status says to run `start`.
+
+`draft onboarding start --json` is for an account that is not in a team yet. Repeat `--outcome meeting-follow-ups`, `--outcome teammate-handoff`, or `--outcome gtm-routine`, or pass `--no-outcome`. Add `--team-name "<name>"` or `--invite <token-or-url>`, not both. Then use `draft onboarding status --json` and `draft onboarding resume --json`. The first `start` prints a browser continuation URL once. Open it, or open the sign-in URL from `resume` and type the code shown there. Later `status` output leaves those secrets out. Once the person is signed in, they can resume the same setup at https://app.draftai.us/onboarding. Before they are signed in, that page cannot find the setup. `ready` means the account, team and selected prerequisites are in place. It does not mean a routine has run. If `draft --help` has no `onboarding` command, the installed CLI is older than this flow: say so and use path 3 or 4 at https://app.draftai.us/onboarding. There is no MCP onboarding tool. An MCP-only agent finishes account and team setup in the web app, then uses authenticated MCP. `draft auth login --json` remains the sign-in command outside this flow. CLI and MCP authentication are separate.
 
 ## 3. Establish the intended team
 
-Inspect account/onboarding state through available client tools. Reuse the existing intended team. For a new team or invitation, use supported onboarding operations or returned app links and let the person complete required browser steps. Do not invent `draft init`, workspace creation or invitation commands.
+`draft onboarding resume --json` creates or joins the team saved on that setup. Reuse an existing intended membership. A second `start` with a different team name or invite on an unfinished setup returns `intent_conflict`; run `draft onboarding cancel --json` before starting over. `start` with `--team-name` or `--invite` when status is `already_onboarded` returns `membership_conflict` and does not open a setup. Joining needs the invite token or URL, not a session URL. After resume, `draft auth whoami --json` shows the workspace. Do not switch teams behind the scenes.
 
-Joining needs a valid authorized invitation, not just a session URL. After acceptance verify membership and resume any intended session/message destination. If no supported operation exposes a needed onboarding state, explain the specific app action and recheck through available tools; do not alter the database or switch memberships behind the scenes.
+The team invite link, after the team exists, is `draft workspace invite-link --json` or MCP `workspace.invite_link` with `{}`. The active link is reused and expires after 30 days. If the installed CLI has no `workspace` command, report that and use the web app.
 
 ## 4. Connect only what the first job needs
 

@@ -1,9 +1,9 @@
 ---
 name: setup-draft
-description: Set up Draft from an existing Claude Code, Codex or compatible agent. Reuse existing setup or guide installation, sign-in, team onboarding, company sources and supported model access, then configure and test one useful workflow.
+description: Set up a hosted Draft account from an existing Claude Code, Codex or compatible agent. Reuse an existing account or guide installation, sign-in, the one company name, and one agreed source. A job skill continues from there.
 ---
 
-# Set up Draft and give it its first job
+# Set up a Draft account
 
 Draft is a proactive agent for the whole team: think Instinct or Muse for teams. It includes a self-updating company brain built from team meetings, conversations, documents and agent work. Agents can use that shared knowledge, run scheduled/event-triggered routines, email or Slack DM the right people and coordinate in shared sessions. Home is the planned top-level orchestration surface; discover what is available rather than require Home for onboarding.
 
@@ -11,9 +11,9 @@ Keep the person in the agent they already use. Operate Draft through its MCP too
 
 Drive onboarding for the person whenever you can. Stay as headless as your tools allow. Guiding them is a complete path when you cannot drive, not a fallback you invent at the end. Use the first matching path, then verify the result in Draft. Never request passwords, OAuth tokens, or provider keys in chat. Pause only for an inbox you cannot open, a human check, or consent that requires the person.
 
-1. Shell, and a browser you can drive. Run `draft onboarding status --json` and follow `message`. Use `start` and `resume` when that sentence says to. Open the continuation URL or the sign-in URL yourself and click through account creation, email, and OAuth.
+1. A computer, and a browser you can click through. Create the account for the person. Run `draft onboarding status --json` and follow `message`. Use `start` and `resume` when that sentence says to. Open the continuation URL or the sign-in URL yourself, choose Sign in with Google or create the account with email and password, and type the short code. Do this before you hand them a link.
 2. Shell only. Run the same commands. Give the person only the continuation URL from the first `start`, or the sign-in URL and code from `draft onboarding resume --json`. When they finish that step, run `resume` or `status` again and follow `message`.
-3. No shell, and a browser you can drive. Open https://app.draftai.us/onboarding and click through sign-in, the team, and the selected connection yourself.
+3. No shell, and a browser you can click through. Open https://app.draftai.us/onboarding and create the account yourself: Sign in with Google or email and password, then the Company name page. Do this before you hand them a link.
 4. No shell and no browser you can drive. Guide the person through https://app.draftai.us/onboarding. Say what the page is for, the single next action, and what they should send back. One step at a time.
 
 Before they are signed in, https://app.draftai.us/onboarding cannot find a setup started in a terminal on another machine. After they are signed in, that URL is the same setup. If `draft --help` has no `onboarding` command, the installed CLI is older: say so and use path 3 or 4. There is no MCP onboarding tool. The CLI is the most headless path when a shell exists. Flags for paths 1 and 2 are in section 2.
@@ -55,58 +55,44 @@ No Draft checkout is required. Prefer installed command help/tool schemas for ex
 
 ## 1. Choose and install the interface
 
-Reuse working access and preserve settings. Prefer CLI on the user's computer/VPS, and the Draft MCP connector/plugin in a chat web app. Install the CLI or add the connector using the instructions above. Check CLI help or MCP schemas before writes. Defer account creation until outcome selection below; if the connector requires authentication immediately, offer outcomes just before that handoff. Do not require desktop or a repository checkout.
+Reuse working access and preserve settings. Prefer CLI on the user's computer/VPS, and the Draft MCP connector/plugin in a chat web app. Install the CLI or add the connector using the instructions above. Check CLI help or MCP schemas before writes. Do not require desktop or a repository checkout. These skills set up hosted Draft. They do not walk through self-hosting.
 
-## 2. Choose outcomes, then authenticate
+## 2. Sign in and name the company
 
-Retain any outcome requested by the calling feature skill. Otherwise offer one or more: meeting follow-ups, teammate handoff, or recurring GTM work. Choosing none still completes account/team access; skip workflow-specific connections and activation. Run selected companions separately without recursive setup.
+This skill sets up the account, the company, and one agreed source. It does not choose a job or create a routine. `draft onboarding` has no job flag. If the person asked for meeting follow-ups, a teammate handoff, or a GTM routine, that skill includes these same commands and continues the job.
 
-These skills set up hosted Draft. They do not walk through self-hosting.
+Paths 1 and 2 use these commands. Paths 3 and 4 do not: open https://app.draftai.us/onboarding and either click through sign-in and the Company name page, or tell the person the next action on that page. Check `draft onboarding status --json` before `start` whenever the person may already be signed in. Follow the `message` field in that JSON. It says what is true and the exact next command. Do not infer the next step from the exit code. `code` `already_onboarded` and `workspaceId` mean the account already has a company: do not run `start`, do not create or join another company, and do not ask them to sign in again. `select_team` means they are signed in and have no company.
 
-This skill owns onboarding. Companion skills point here instead of repeating it.
+Guess one company name from who this person is: their name, their email domain, and what they have said about their company. Show them that one name and wait until they agree or change it. Only then run `draft onboarding start --json --team-name "<agreed name>"`. The flag is called `--team-name`, and the value is the company name. The web page is titled "Name your company" and its only field is Company name. That one call creates the company, a team named General, and a workspace with the company name. Do not ask for a separate team name or workspace name, and do not send those as separate calls. Use `--invite <token-or-url>` instead of `--team-name` to join an existing company.
 
-Paths 1 and 2 use these commands. Paths 3 and 4 do not: open https://app.draftai.us/onboarding and either click through it or tell the person the next action on that page. Check `draft onboarding status --json` before `start` whenever the person may already be signed in. Follow the `message` field in that JSON. It says what is true and the exact next command. Do not infer the next step from the exit code, and do not look through the Draft repository for it. `code` `already_onboarded` and `workspaceId` mean the account already has a team: do not run `start`, do not create or join another team, and do not ask them to sign in again. Continue the selected job. `select_team` means they are signed in and have no team: run `start` with `--team-name` or `--invite`. With no local setup and no signed-in account, status says to run `start`.
+Then follow `message`. The CLI prints the sign-in link. It cannot click Google's screen or the email form, and it never accepts a password or a Google token. If you have a computer and can click through a web app, create the account yourself.
 
-`draft onboarding start --json` is for an account that is not in a team yet. Repeat `--outcome meeting-follow-ups`, `--outcome teammate-handoff`, or `--outcome gtm-routine`, or pass `--no-outcome`. Add `--team-name "<name>"` or `--invite <token-or-url>`, not both. Then use `draft onboarding status --json` and `draft onboarding resume --json`. The first `start` prints a browser continuation URL once. Open it, or open the sign-in URL from `resume` and type the code shown there. Later `status` output leaves those secrets out. Once the person is signed in, they can resume the same setup at https://app.draftai.us/onboarding. Before they are signed in, that page cannot find the setup. `ready` means the account, team and selected prerequisites are in place. It does not mean a routine has run. If `draft --help` has no `onboarding` command, the installed CLI is older than this flow: say so and use path 3 or 4 at https://app.draftai.us/onboarding. There is no MCP onboarding tool. An MCP-only agent finishes account and team setup in the web app, then uses authenticated MCP. `draft auth login --json` remains the sign-in command outside this flow. CLI and MCP authentication are separate.
+What the CLI does: the first `start` prints a continuation URL once. `draft onboarding resume --json` prints a sign-in URL and a short code. Later `status` output leaves those secrets out. What you do when you can click: open that URL, choose Sign in with Google or create the account with email and password, and type the short code. Pause only when the page needs their Google account, their inbox, or a password only they know. Do not ask them to paste a password or token into chat. Hand them the URL and the code only when you cannot click through the page.
+
+Once the person is signed in, they can resume the same setup at https://app.draftai.us/onboarding. Before they are signed in, that page cannot find the setup. `ready` means the company, the General team, and the workspace exist. It does not mean a source is connected or a routine has run. If `draft --help` has no `onboarding` command, the installed CLI is older than this flow: say so and use path 3 or 4. There is no MCP onboarding tool. `draft auth login --json` remains the sign-in command outside this flow. CLI and MCP authentication are separate.
 
 ## 3. Establish the intended team
 
-`draft onboarding resume --json` creates or joins the team saved on that setup. Reuse an existing intended membership. A second `start` with a different team name or invite on an unfinished setup returns `intent_conflict`; run `draft onboarding cancel --json` before starting over. `start` with `--team-name` or `--invite` when status is `already_onboarded` returns `membership_conflict` and does not open a setup. Joining needs the invite token or URL, not a session URL. After resume, `draft auth whoami --json` shows the workspace. Do not switch teams behind the scenes.
+`draft onboarding resume --json` finishes a create or join that `start` could not run yet, such as before sign-in. When it creates, it still creates the company, the General team, and the workspace together from the one saved company name. Reuse an existing intended membership. A second `start` with a different company name or invite on an unfinished setup returns `intent_conflict`; run `draft onboarding cancel --json` before starting over. `start` with `--team-name` or `--invite` when status is `already_onboarded` returns `membership_conflict` and does not open a setup. Joining needs the invite token or URL, not a session URL. After resume, `draft auth whoami --json` shows the workspace. Do not switch teams behind the scenes.
 
 The team invite link, after the team exists, is `draft workspace invite-link --json` or MCP `workspace.invite_link` with `{}`. The active link is reused and expires after 30 days. If the installed CLI has no `workspace` command, report that and use the web app.
 
-## 4. Connect only what the first job needs
+## 4. Connect one source
 
-Discover connections, accessible sources, people and routine/execution options. For meeting follow-ups connect one supported meeting source. For teammate handoff check available session execution and the intended teammate's membership/contact route. For GTM read existing positioning/product context and discover supported research tools; it need not require a meeting provider.
+Confirm the company with `draft auth whoami --json`. Then connect one source. Draft reads that source into the company brain. Without it, later jobs have nothing to read. This is the same choice as the web welcome's source list, one provider at a time. Do not connect every provider, and do not create a routine from this skill.
 
-Initiate only the necessary connection flows through Draft MCP/CLI. Give the person the returned browser link to enter credentials/consent; wait, then verify status and actual source availability. “Connected” or “waiting for first event” is not proof that content arrived. Do not demand all integrations, private Gmail access, teammate invitations or repo capture to make onboarding look complete.
+Run `draft connections list --json` first. If the provider you would suggest is already `connected`, do not connect it again.
 
-For a new company brain, use supported context-update controls or observe the normal update after source ingestion. Read a relevant resulting context document and its evidence. If source ingestion or synthesis is pending, report that state and a concrete next step; do not invent a populated brain or directly seed customer context in the database. A useful workflow can be manually tested against available evidence while initial synthesis is still pending, provided the limitation is clear.
+Suggest one provider from what this person already uses. Show that name and wait until they agree. Providers: `github`, `slack`, `linear`, `fireflies`, `granola`, `claude-code`, and `google`. `google` connects Gmail and Drive together.
 
-Check the workspace's configured harness/model and any host requirement for the selected job. Reuse authorized working credentials; otherwise guide supported model/subscription onboarding in Draft and verify readiness. Do not extract an OAuth token from local Claude/Codex or silently substitute paid API billing. State which subscription/harness path actually works and any unavailable combination. Local sessions require an online host; do not silently switch to cloud.
+Then run `draft connections connect --provider <agreed> --json`.
 
-## 5. Run the selected workflow skill
+What the CLI does: it asks Draft for a one-time link for this person and this provider. The JSON is `action_required` with `url`, `expiresAt`, and `message`, or `connected` when it is already connected, or `pending` when the provider is saved and waiting for its first event. The CLI does not receive the OAuth token or the API key.
 
-Load only the chosen companion package:
+What the person does: they open `url` while signed in as themselves. The link works once, only for them, for about 15 minutes. On that page they approve the provider. Google, Slack, and GitHub use the provider's own consent screen. Fireflies, Granola, Linear, and Claude use the provider's key field on that page. If you can drive a browser, open the link and click through, and pause only for their provider login or key. Do not ask them to paste a token or key into chat.
 
-| Outcome | Bundled skill | If supplied this file alone |
-| --- | --- | --- |
-| Meeting follow-ups | [meeting-follow-ups](../meeting-follow-ups/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/meeting-follow-ups/SKILL.md |
-| Teammate handoff | [teammate-handoff](../teammate-handoff/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/teammate-handoff/SKILL.md |
-| Recurring GTM work | [gtm-routine](../gtm-routine/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/gtm-routine/SKILL.md |
+Then run `draft connections list --json`. Continue when that provider is `connected` or `pending`. `pending` means the credential is saved and Draft is waiting for the first event. Do not start a second link. Add `--wait` only when you can leave the command running until the link expires.
 
-These prelaunch URLs and their reference dependencies must be published before distribution. If unavailable, preserve completed setup and report the missing package rather than pretend to have followed it.
+If the person asked for a job, continue in that job's skill. That skill repeats this connect step for the provider that job needs.
 
-Pass forward verified team/deployment, transport, source readiness, chosen workflow, model access and authorized recipients. The companion rechecks material state and completes configuration/testing; it must not invoke this setup skill recursively when setup is already ready. When this skill was called by a companion for onboarding, return to that companion rather than load another copy.
-
-Before live messages or invitations, the companion makes recipients/actions clear and obtains authorization when not already given. Start with previews and the smallest useful controlled test. Permission for onboarding is not permission for team-wide messaging, public publishing or prospect outreach. Keep IDs and reconcile uncertain outcomes before retrying writes or sends.
-
-## 6. Finish at a verified result
-
-Inspect the selected job's actual outcome: meeting commitments routed correctly, teammate answer consumed in the shared session, or sourced GTM results with the configured handoff state. For setup without a selected outcome, verified account/team access is the finish line. If the result is blocked/pending, report it as such and give the exact next step.
-
-Return a short receipt: deployment/team, working agent transport, source/context readiness, configured execution/model access, selected job and routine/session link, test IDs/outcomes, pending steps and how to inspect/pause it. Distinguish manual test, configured automation and observed automatic execution.
-
-Offer the web app and optional desktop download as ways to view/manage the work. Mention context export if wanted, using actual CLI/MCP help; do not export private data or install desktop unprompted. Leave reusable invite links and credentials out of public receipts/logs.
-
-Draft works best multiplayer. Get the team invite link with `draft workspace invite-link --json` or MCP `workspace.invite_link` with `{}`. The active link is reused and expires after 30 days. If unavailable in the installed client, report the version/capability mismatch and use supported app controls. If Slack, Gmail or another messaging tool is connected, offer to send the link to named teammates and obtain authorization before sending. Do not invent an invite URL.
+The invite link, when they want teammates, is `draft workspace invite-link --json` or MCP `workspace.invite_link` with `{}`. The active link is reused and expires after 30 days. Do not invent an invite URL, and do not send it until the person agrees. The web welcome also offers a model picker. This skill does not. A person can open https://app.draftai.us and skip that page.

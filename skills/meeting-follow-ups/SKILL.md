@@ -59,11 +59,11 @@ Read the relevant official reference when setup requires it; for installed argum
 
 Perform agent operations through Draft MCP tools or the `draft` CLI. Do not construct direct backend HTTP requests or obtain API credentials. Web and desktop links are user-facing destinations; offer the desktop download if wanted, checking current platform support, without making it a setup requirement. For self-hosted Draft, configure the supported clients using that deployment's documentation.
 
-The prompt template ships beside this file at `references/routine-prompt.md`. If only this SKILL.md was supplied, retrieve the template from https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/meeting-follow-ups/references/routine-prompt.md. This prelaunch path must be published before single-file distribution; if it is unavailable, report the missing dependency rather than pretend it was loaded. 
+The prompt template ships beside this file at `references/routine-prompt.md`. If only this SKILL.md was supplied, retrieve the template from https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/meeting-follow-ups/references/routine-prompt.md. This prelaunch path must be published before single-file distribution; if it is unavailable, report the missing dependency rather than pretend it was loaded. 
 
 ## 1. Find the existing setup
 
-For missing onboarding, reuse [Set up Draft](../setup-draft/SKILL.md), retaining meeting follow-ups as the selected job. Single-file fallback: https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/setup-draft/SKILL.md. Return here after shared setup; do not call setup again when already ready. If that prelaunch package is unavailable, the steps below remain the self-contained fallback.
+For missing onboarding, reuse [Set up Draft](../setup-draft/SKILL.md), retaining meeting follow-ups as the selected job. Single-file fallback: https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/setup-draft/SKILL.md. Return here after shared setup; do not call setup again when already ready. If that prelaunch package is unavailable, the steps below remain the self-contained fallback.
 
 Use available Draft MCP tools or inspect `draft --help` and `draft --version`. Use tool schemas or subcommand `--help` for arguments; never invent commands or trigger IDs. Prefer a working connected transport; do not configure both MCP and CLI unless useful to the person.
 

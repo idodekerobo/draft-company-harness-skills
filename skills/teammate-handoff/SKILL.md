@@ -36,7 +36,7 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 
 ## 1. Reuse setup or onboard
 
-For missing onboarding, reuse [Set up Draft](../setup-draft/SKILL.md), retaining teammate handoff as the selected job. Single-file fallback: https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/setup-draft/SKILL.md. Return here after shared setup without recursive re-entry. If the prelaunch package is unavailable, use the self-contained setup steps below.
+For missing onboarding, reuse [Set up Draft](../setup-draft/SKILL.md), retaining teammate handoff as the selected job. Single-file fallback: https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/setup-draft/SKILL.md. Return here after shared setup without recursive re-entry. If the prelaunch package is unavailable, use the self-contained setup steps below.
 
 Discover a working Draft MCP connection or CLI. If CLI is needed and absent, follow the official installation instructions and host permission flow, then verify it. Use `draft auth login` when needed; use its returned sign-in link/code with available computer/browser tools, pausing only when the person must participate. Never request secrets in chat or extract credentials from their local agents.
 

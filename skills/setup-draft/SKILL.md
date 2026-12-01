@@ -76,9 +76,9 @@ Load only the chosen companion package:
 
 | Outcome | Bundled skill | If supplied this file alone |
 | --- | --- | --- |
-| Meeting follow-ups | [meeting-follow-ups](../meeting-follow-ups/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/meeting-follow-ups/SKILL.md |
-| Teammate handoff | [teammate-handoff](../teammate-handoff/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/teammate-handoff/SKILL.md |
-| Recurring GTM work | [gtm-routine](../gtm-routine/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/gtm-routine/SKILL.md |
+| Meeting follow-ups | [meeting-follow-ups](../meeting-follow-ups/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/meeting-follow-ups/SKILL.md |
+| Teammate handoff | [teammate-handoff](../teammate-handoff/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/teammate-handoff/SKILL.md |
+| Recurring GTM work | [gtm-routine](../gtm-routine/SKILL.md) | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/gtm-routine/SKILL.md |
 
 These prelaunch URLs and their reference dependencies must be published before distribution. If unavailable, preserve completed setup and report the missing package rather than pretend to have followed it.
 

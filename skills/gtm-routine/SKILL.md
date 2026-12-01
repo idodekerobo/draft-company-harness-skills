@@ -41,13 +41,13 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 - [MCP setup and tools](https://github.com/idodekerobo/draft/blob/main/docs/mcp.md)
 - [Routines](https://github.com/idodekerobo/draft/blob/main/docs/routines.md)
 
-No repository checkout is required. Discover installed command help and tool schemas for exact arguments. The companion prompt is [references/routine-prompt.md](references/routine-prompt.md); for single-file use retrieve https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/gtm-routine/references/routine-prompt.md. That prelaunch path must be published before distribution. Report an inaccessible dependency rather than pretend it loaded.
+No repository checkout is required. Discover installed command help and tool schemas for exact arguments. The companion prompt is [references/routine-prompt.md](references/routine-prompt.md); for single-file use retrieve https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/gtm-routine/references/routine-prompt.md. That prelaunch path must be published before distribution. Report an inaccessible dependency rather than pretend it loaded.
 
 Prelaunch draft: session controls, research access and continuation are capability requirements, not claims about the installed deployment. Reading this skill for review does not authorize executing it.
 
 ## 1. Reuse setup or onboard
 
-For missing onboarding, reuse [Set up Draft](../setup-draft/SKILL.md), retaining GTM routine as the selected job. Single-file fallback: https://raw.githubusercontent.com/idodekerobo/draft/main/marketing/skills/setup-draft/SKILL.md. Return here after shared setup without recursive re-entry. If the prelaunch package is unavailable, use the self-contained setup steps below.
+For missing onboarding, reuse [Set up Draft](../setup-draft/SKILL.md), retaining GTM routine as the selected job. Single-file fallback: https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/setup-draft/SKILL.md. Return here after shared setup without recursive re-entry. If the prelaunch package is unavailable, use the self-contained setup steps below.
 
 Use working Draft MCP tools or inspect `draft --help`/`--version`. If CLI is needed and missing, follow official installation instructions using the host's permission flow and verify it. For sign-in use `draft auth login`; present the returned URL/code, let the person complete browser consent and recheck identity. Never request passwords/tokens in chat or extract local agent credentials.
 

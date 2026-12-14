@@ -7,7 +7,7 @@ description: Onboard to Draft if needed and set up a recurring GTM agent from yo
 
 Draft is a proactive agent for the whole team: think Instinct or Muse for teams. Its self-updating company brain brings together meetings, conversations, documents and agent work. Routines turn that knowledge into standing responsibilities; agents can email or Slack DM the right people and bring them into shared sessions. Draft is open source, extensible, hosted, and its company brain can be exported.
 
-This skill configures the workflow shown in the GTM clip: research a small sourced lead list, send useful opportunities to sales, ask engineering about uncertain technical fit and prepare an outreach draft incorporating the answer. Work in the person's existing Claude Code/Codex agent, using Draft MCP tools or the `draft` CLI. Do not call backend HTTP endpoints directly. The user can also configure the same routine in Draft's web or desktop app.
+This skill configures a GTM routine: research a small sourced lead list, send useful opportunities to sales, ask engineering about uncertain technical fit and prepare an outreach draft incorporating the answer. Work in the person's existing Claude Code/Codex agent, using Draft MCP tools or the `draft` CLI. Do not call backend HTTP endpoints directly. The user can also configure the same routine in Draft's web or desktop app.
 
 Drive onboarding for the person whenever you can. Stay as headless as your tools allow. Guiding them is a complete path when you cannot drive, not a fallback you invent at the end. Use the first matching path, then verify the result in Draft. Never request passwords, OAuth tokens, or provider keys in chat. Pause only for an inbox you cannot open, a human check, or consent that requires the person.
 
@@ -49,9 +49,9 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 - [MCP setup and tools](https://github.com/idodekerobo/draft/blob/main/docs/mcp.md)
 - [Routines](https://github.com/idodekerobo/draft/blob/main/docs/routines.md)
 
-No repository checkout is required. Discover installed command help and tool schemas for exact arguments. The companion prompt is [references/routine-prompt.md](references/routine-prompt.md); for single-file use retrieve https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/gtm-routine/references/routine-prompt.md. That prelaunch path must be published before distribution. Report an inaccessible dependency rather than pretend it loaded.
+No repository checkout is required. Discover installed command help and tool schemas for exact arguments. The companion prompt is [references/routine-prompt.md](references/routine-prompt.md); for single-file use retrieve https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/gtm-routine/references/routine-prompt.md. If it is unavailable, report the missing file. Do not pretend it loaded.
 
-Prelaunch draft: session controls, research access and continuation are capability requirements, not claims about the installed deployment. Reading this skill for review does not authorize executing it.
+Session controls, research access and continuation depend on the installation. Check that each one is available before relying on it.
 
 ## 1. Reuse setup or onboard
 

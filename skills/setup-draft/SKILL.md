@@ -5,7 +5,7 @@ description: Set up a hosted Draft account from an existing Claude Code, Codex o
 
 # Set up a Draft account
 
-Draft is a proactive agent for the whole team: think Instinct or Muse for teams. It includes a self-updating company brain built from team meetings, conversations, documents and agent work. Agents can use that shared knowledge, run scheduled/event-triggered routines, email or Slack DM the right people and coordinate in shared sessions. Home is the planned top-level orchestration surface; discover what is available rather than require Home for onboarding.
+Draft is a proactive agent for the whole team: think Instinct or Muse for teams. It includes a self-updating company brain built from team meetings, conversations, documents and agent work. Agents can use that shared knowledge, run scheduled/event-triggered routines, email or Slack DM the right people and coordinate in shared sessions. Home is the top-level place to ask Draft for work; onboarding does not require it.
 
 Keep the person in the agent they already use. Operate Draft through its MCP tools or `draft` CLI, never direct backend requests. People can also use the web and optional desktop app. Draft is open source and extensible, runs on hosted Draft and exports the company brain as readable files. The chosen background workflow uses the workspace's configured model access; an existing local subscription is not itself proof of cloud execution readiness.
 
@@ -28,7 +28,7 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 
 | Task | CLI | MCP |
 | --- | --- | --- |
-| Onboarding | `draft onboarding start|status|resume|cancel --json` | No onboarding tool. After sign-in, resume at https://app.draftai.us/onboarding. Before sign-in, open the continuation link from `start`. |
+| Onboarding | `draft onboarding start\|status\|resume\|cancel --json` | No onboarding tool. After sign-in, resume at https://app.draftai.us/onboarding. Before sign-in, open the continuation link from `start`. |
 | Connections | `draft connections list --json` | `connections.list` |
 | Connect a provider | `draft connections connect --provider <provider> --json` | `connections.connect` with `provider` |
 | Find yourself / a teammate | `draft people find --me --json` / `draft people find "Name" --json` | `people.find` with `me` / `query` per schema |
@@ -51,7 +51,7 @@ If CLI access is needed, install it with `curl -fsSL https://raw.githubuserconte
 - [Routine behavior](https://github.com/idodekerobo/draft/blob/main/docs/routines.md)
 - Product landing page: https://draftai.us
 
-No Draft checkout is required. Prefer installed command help/tool schemas for exact arguments and official references for missing setup. Prelaunch draft: unavailable operations are blockers to report, not commands to invent. Do not execute this file merely because it is being reviewed.
+No Draft checkout is required. Prefer installed command help/tool schemas for exact arguments and official references for missing setup. If an operation is unavailable, report it as a blocker. Do not invent commands.
 
 ## 1. Choose and install the interface
 
@@ -93,6 +93,18 @@ What the person does: they open `url` while signed in as themselves. The link wo
 
 Then run `draft connections list --json`. Continue when that provider is `connected` or `pending`. `pending` means the credential is saved and Draft is waiting for the first event. Do not start a second link. Add `--wait` only when you can leave the command running until the link expires.
 
-If the person asked for a job, continue in that job's skill. That skill repeats this connect step for the provider that job needs.
+Then continue to section 5. A job skill repeats this connect step for the provider that job needs.
 
 The invite link, when they want teammates, is `draft workspace invite-link --json` or MCP `workspace.invite_link` with `{}`. The active link is reused and expires after 30 days. Do not invent an invite URL, and do not send it until the person agrees. The web welcome also offers a model picker. This skill does not. A person can open https://app.draftai.us and skip that page.
+
+## 5. Give Draft its first job
+
+Setup is not finished until Draft has done something useful. If the person already asked for a job, continue with that skill. Otherwise offer these three, recommend the one that fits their source, and wait for their choice:
+
+| Job | What it does | Skill |
+| --- | --- | --- |
+| Meeting follow-ups (needs Fireflies or Granola) | Each owner gets their own follow-ups after a meeting | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/meeting-follow-ups/SKILL.md |
+| GTM routine | Finds sourced leads, routes them to sales and asks engineering about fit | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/gtm-routine/SKILL.md |
+| Teammate handoff | Starts a shared session and brings a teammate in to answer | https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/teammate-handoff/SKILL.md |
+
+Read the chosen file and follow it. Reuse the account, company and source from this setup. If none of the three fits, ask what they want done and use Draft's Home, sessions or routines for it.

@@ -107,22 +107,22 @@ Return team/deployment, routine ID/link, schedule/timezone, harness/model, resea
 
 Inspect capabilities with `draft routines options --json` / MCP `routines.options`, then `draft routines list --json` / `routines.list`. Read one with `draft routines list <id> --json` / `routines.list` with `taskId`.
 
-CLI meeting setup: `draft routines create --title "Meeting follow-ups" --prompt-file follow-ups.md --harness claude --no-schedule --on fireflies.meeting_summarized --disabled --json`. For Granola substitute `granola.note_ready`. Omit `--notify` for the no-send test. Put the selected source ID in the saved test prompt; Run now has no selected-source argument.
+CLI setup, saved paused with sends off. Save the filled companion prompt as `gtm.md` in preview mode first, and use the agreed time and timezone:
+
+`draft routines create --title "GTM research" --prompt-file gtm.md --harness claude --preset weekdays --time 09:00 --timezone America/New_York --disabled --json`
 
 Run with `draft routines run <id> --json`, then `draft routines runs <id> --session-id <session-id> --transcript --json`. CLI additionally supports `run <id> --wait`; queued runs return without waiting. Over MCP use `routines.run` with `{taskId}`, then `routines.runs` with `{taskId, sessionId}`; inspect its schema for transcript pagination. A queued result has no session ID yet.
 
-Update only intended fields: `draft routines update <id> --prompt-file follow-ups.md --notify --enable --json`; pause with `draft routines update <id> --disable --json`. Remove triggers with `--no-triggers`; `--on` replaces the whole trigger list. For scheduled GTM work use `--preset weekdays --time 09:00 --timezone <IANA-zone>` instead of the meeting trigger configuration. Confirm supported harness/model in options.
+After the approved test, save the live prompt and enable: `draft routines update <id> --prompt-file gtm.md --notify --enable --json`. Pause with `draft routines update <id> --disable --json`.
 
 MCP creation uses `routines.create`; changes use `routines.update` with `taskId` and `patch`. Use their exposed schemas and `routines.options` for the exact `when`, agent and permission objects; CLI flags are not MCP field names. `--notify`/`canNotify` is documented as teammate Slack messaging permission, not a per-recipient/channel limit or proof of email permissions. Verify the actual sending tools before the live test.
 
 ### MCP payload examples
 
-Call `routines.options {}` first and substitute the selected supported harness/model. For a paused meeting preview, call `routines.create` with:
+Call `routines.options {}` first and substitute the selected supported harness/model. Create paused, with the filled preview prompt in place of the example text and any research tools the options list:
 
 ```json
-{"title":"Meeting follow-ups","prompt":"Read the selected source ID supplied in the completed test prompt; extract commitments without sending messages.","harness":"claude","when":{"schedule":null,"events":["fireflies.meeting_summarized"]},"canNotify":false,"builtInTools":[],"enabled":false}
+{"title":"GTM research","prompt":"<filled GTM prompt in preview mode>","harness":"claude","when":{"schedule":{"preset":"weekdays","time":"09:00","timezone":"America/New_York"},"events":[]},"canNotify":false,"builtInTools":[],"enabled":false}
 ```
 
-Replace the example prompt with the fully configured companion prompt and selected real source ID before creation. For Granola use `granola.note_ready`. For GTM use the configured research prompt and `when: {"schedule":{"preset":"weekdays","time":"09:00","timezone":"America/New_York"},"events":[]}`, substituting the agreed timezone. Select research tools from options; the meeting example deliberately grants no optional built-in tools.
-
-Use `routines.update` with `{"taskId":"<routine UUID>","patch":{"enabled":false}}` to pause. After the authorized test, replace the prompt with its final production instructions, remove test overrides, and update `patch` with `{"prompt":"<final configured prompt>","canNotify":true,"enabled":true}` only when that sending policy is approved. Inspect `routines.list {"taskId":"<routine UUID>"}` after saving. These examples specify tool arguments; the connector may prefix tool names.
+Pause with `routines.update` and `{"taskId":"<routine UUID>","patch":{"enabled":false}}`. After the authorized test, update `patch` with `{"prompt":"<final live prompt>","canNotify":true,"enabled":true}` only when that sending policy is approved. Inspect `routines.list {"taskId":"<routine UUID>"}` after saving. The connector may prefix tool names.

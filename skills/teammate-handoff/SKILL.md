@@ -11,7 +11,7 @@ People can use the [web app](https://app.draftai.us) or optional [desktop app](h
 
 Official repository: https://github.com/idodekerobo/draft. Read [CLI setup/help](https://github.com/idodekerobo/draft/blob/main/docs/cli.md) and [MCP setup/tools](https://github.com/idodekerobo/draft/blob/main/docs/mcp.md) as needed. Hosted MCP: `https://api.draftai.us/mcp`. No repository checkout is required.
 
-Prelaunch draft based on planned session controls. Discover actual tool schemas/CLI help. Do not invent invite commands, session operations or URLs when a prerequisite is absent. Reading this skill for review is not an instruction to execute it.
+Check the installed tool schemas and command help before acting. Do not invent invite commands, session operations or URLs when a prerequisite is absent. Reading this skill for review is not an instruction to execute it.
 
 Drive onboarding for the person whenever you can. Stay as headless as your tools allow. Guiding them is a complete path when you cannot drive, not a fallback you invent at the end. Use the first matching path, then verify the result in Draft. Never request passwords, OAuth tokens, or provider keys in chat. Pause only for an inbox you cannot open, a human check, or consent that requires the person.
 

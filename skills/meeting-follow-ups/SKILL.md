@@ -7,7 +7,7 @@ description: Set up proactive meeting follow-ups in Draft from your existing age
 
 Configure and verify a working meeting-follow-up workflow for this team using Draft's tools. Stay with the person through installation, sign-in, connections and the first result. Reuse completed setup. Installing this skill does not itself activate a routine.
 
-This is a prelaunch skill draft. Discover the installed tool contract before acting; planned features are conditional. Do not execute this file merely because it was opened for review.
+Check the installed tool schemas and command help before acting.
 
 Drive onboarding for the person whenever you can. Stay as headless as your tools allow. Guiding them is a complete path when you cannot drive, not a fallback you invent at the end. Use the first matching path, then verify the result in Draft. Never request passwords, OAuth tokens, or provider keys in chat. Pause only for an inbox you cannot open, a human check, or consent that requires the person.
 
@@ -45,7 +45,7 @@ Draft is a proactive agent for the whole team: think Instinct or Muse for teams,
 
 Routines give agents standing responsibilities, triggered by events or schedules. Proactive means reaching people where they work: emailing follow-ups, sending Slack DMs and asking the right teammate for input. This skill sets up one concrete example: a meeting arrives, an agent identifies explicit commitments, and each owner receives their own follow-ups with source links.
 
-People can use Draft's web or desktop app to view company context, manage routines and participate in shared agent sessions. Home is the planned top-level agent surface for coordinating work and starting sessions; discover its availability rather than require it for meeting follow-ups. External agents can access the company brain and orchestrate Draft through MCP or the CLI, without moving the user away from their existing Claude Code/Codex workflow. Background runs use the workspace's configured model access.
+People can use Draft's web or desktop app to view company context, manage routines and participate in shared agent sessions. Home is the top-level place to coordinate work and start sessions; meeting follow-ups do not require it. External agents can access the company brain and orchestrate Draft through MCP or the CLI, without moving the user away from their existing Claude Code/Codex workflow. Background runs use the workspace's configured model access.
 
 Draft is open source and extensible, runs on hosted Draft, and lets the team export its company brain as readable files.
 
@@ -67,7 +67,7 @@ Read the relevant official reference when setup requires it; for installed argum
 
 Perform agent operations through Draft MCP tools or the `draft` CLI. Do not construct direct backend HTTP requests or obtain API credentials. Web and desktop links are user-facing destinations; offer the desktop download if wanted, checking current platform support, without making it a setup requirement. This skill sets up hosted Draft. It does not walk through self-hosting.
 
-The prompt template ships beside this file at `references/routine-prompt.md`. If only this SKILL.md was supplied, retrieve the template from https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/meeting-follow-ups/references/routine-prompt.md. This prelaunch path must be published before single-file distribution; if it is unavailable, report the missing dependency rather than pretend it was loaded. 
+The prompt template ships beside this file at `references/routine-prompt.md`. If only this SKILL.md was supplied, retrieve the template from https://raw.githubusercontent.com/idodekerobo/draft-company-harness-skills/main/skills/meeting-follow-ups/references/routine-prompt.md. If it is unavailable, report the missing file. Do not pretend it loaded.
 
 ## 1. Find the existing setup
 
